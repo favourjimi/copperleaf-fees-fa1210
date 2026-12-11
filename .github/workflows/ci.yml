@@ -1,9 +1,20 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v7
+     - name: Check out code
+       uses: actions/checkout@v7
+     - name: Set up Python
+       uses: actions/setup-python@v7
+       with:
+         python-version: "3.12"
      - name: Run tests
        run: python3 test_fees.py
