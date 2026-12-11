@@ -16,7 +16,7 @@ PLOTS = [
 def plot_fee(plot):
   fee = plot[2] * RATE_PER_M2 + WATER_FEE
   if plot[3]:
-    fee = fee * VOLUNTEER_DISCOUNT
+    fee = fee * (1 - VOLUNTEER_DISCOUNT)
   return round(fee, 2)
 
 def total_fees(plots):
