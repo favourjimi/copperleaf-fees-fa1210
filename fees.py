@@ -2,6 +2,7 @@
 
 RATE_PER_M2 = 2.50
 WATER_FEE = 15.00
+VOLUNTEER_DISCOUNT = 0.20
 
 # plot, member, size in m2, volunteer
 PLOTS = [
@@ -14,6 +15,8 @@ PLOTS = [
 
 def plot_fee(plot):
   fee = plot[2] * RATE_PER_M2 + WATER_FEE
+  if plot[3]:
+    fee = fee * (1 - VOLUNTEER_DISCOUNT)
   return round(fee, 2)
 
 def total_fees(plots):
